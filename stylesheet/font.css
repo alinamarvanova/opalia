@@ -1,0 +1,20 @@
+@font-face {
+  font-family: "Manrope";
+  src: url(../font/Manrope-Regular.ttf) format("truetype");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url(../font/Manrope-Medium.ttf) format("truetype");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Panama";
+  src: url(../font/Panama-Regular.ttf) format("truetype");
+  font-style: normal;
+  font-weight: 400;
+}
