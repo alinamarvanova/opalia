@@ -563,3 +563,59 @@ faqItems.forEach((item) => {
     }
   });
 });
+/* =================================
+   RUSSIAN TYPOGRAPHY — NO DANGLING WORDS
+================================= */
+
+function fixRussianTypography(root = document.body) {
+  const words = [
+    "в",
+    "во",
+    "к",
+    "ко",
+    "с",
+    "со",
+    "у",
+    "о",
+    "об",
+    "от",
+    "до",
+    "из",
+    "за",
+    "на",
+    "по",
+    "под",
+    "над",
+    "при",
+    "и",
+    "а",
+    "но",
+    "не",
+  ];
+
+  const pattern = new RegExp(
+    `(^|\\s)(${words.join("|")})\\s+(?=[а-яёa-z0-9])`,
+    "giu",
+  );
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+
+  let node;
+
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue.trim()) continue;
+
+    node.nodeValue = node.nodeValue.replace(pattern, "$1$2\u00A0");
+  }
+}
+
+fixRussianTypography();
+
+const typographyObserver = new MutationObserver(() => {
+  fixRussianTypography();
+});
+
+typographyObserver.observe(document.body, {
+  childList: true,
+  subtree: true,
+});
