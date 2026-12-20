@@ -567,17 +567,16 @@ faqItems.forEach((item) => {
    RUSSIAN TYPOGRAPHY — NO DANGLING WORDS
 ================================= */
 
-function fixRussianTypography(root = document.body) {
-  const words = [
-    "в",
+function fixRussianTypography() {
+  const prepositions = [
     "во",
-    "к",
+    "в",
     "ко",
-    "с",
+    "к",
     "со",
-    "у",
-    "о",
+    "с",
     "об",
+    "о",
     "от",
     "до",
     "из",
@@ -587,35 +586,61 @@ function fixRussianTypography(root = document.body) {
     "под",
     "над",
     "при",
-    "и",
-    "а",
-    "но",
-    "не",
+    "у",
+    "без",
+    "для",
+    "над",
+    "перед",
+    "через",
+    "между",
+    "около",
+    "после",
+    "про",
+    "при",
+    "ради",
+    "среди",
   ];
 
-  const pattern = new RegExp(
-    `(^|\\s)(${words.join("|")})\\s+(?=[а-яёa-z0-9])`,
+  const regex = new RegExp(
+    `(^|\\s)(${prepositions.join("|")})\\s+(?=[а-яёa-z0-9])`,
     "giu",
   );
 
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT,
+    {
+      acceptNode(node) {
+        const parent = node.parentElement;
+
+        if (!parent) return NodeFilter.FILTER_REJECT;
+
+        if (
+          parent.closest("script, style, textarea, input, code, pre, noscript")
+        ) {
+          return NodeFilter.FILTER_REJECT;
+        }
+
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    },
+  );
+
+  const nodes = [];
 
   let node;
 
   while ((node = walker.nextNode())) {
-    if (!node.nodeValue.trim()) continue;
-
-    node.nodeValue = node.nodeValue.replace(pattern, "$1$2\u00A0");
+    nodes.push(node);
   }
+
+  nodes.forEach((textNode) => {
+    textNode.nodeValue = textNode.nodeValue.replace(regex, "$1$2\u00A0");
+  });
 }
 
-fixRussianTypography();
-
-const typographyObserver = new MutationObserver(() => {
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", fixRussianTypography);
+} else {
   fixRussianTypography();
-});
-
-typographyObserver.observe(document.body, {
-  childList: true,
-  subtree: true,
-});
+}
