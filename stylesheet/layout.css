@@ -3054,3 +3054,143 @@ body {
     padding: 10px 14px;
   }
 }
+.faq-item .faq-icon,
+.faq-item.open .faq-icon {
+  transform: none;
+}
+
+.faq-icon svg {
+  display: block;
+  transform: rotate(0deg);
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+.faq-question[aria-expanded="true"] .faq-icon svg {
+  transform: rotate(180deg);
+}
+
+.opalia-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1020px, 92vw);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 55px 60px;
+  background: #fcffe0;
+  color: #30302c;
+  border: none;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.opalia-popup[open] {
+  animation: popup-appear 0.25s ease;
+}
+
+.opalia-popup::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.opalia-popup h2 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(32px, 5vw, 78px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 0 0 30px;
+}
+
+.opalia-popup p {
+  font-size: 27px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  max-width: 76%;
+  margin: 0 0 55px;
+}
+
+.popup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.popup-links a {
+  color: #30302c;
+  font-size: 27px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.popup-bird {
+  position: absolute;
+  right: 55px;
+  bottom: 55px;
+  width: 20%;
+  height: auto;
+  pointer-events: none;
+}
+
+body.popup-locked {
+  overflow: hidden;
+}
+
+@keyframes popup-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .opalia-popup {
+    padding: 28px;
+    border-radius: 16px;
+  }
+
+  .opalia-popup h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  .opalia-popup p {
+    font-size: 18px;
+    max-width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .popup-links {
+    gap: 20px;
+  }
+
+  .popup-links a {
+    font-size: 18px;
+  }
+
+  .popup-bird {
+    position: static;
+    display: block;
+    width: 90px;
+    margin: 30px 0 0 auto;
+  }
+}
+.popup-bird {
+  filter: brightness(0) saturate(100%) invert(16%) sepia(7%) saturate(410%)
+    hue-rotate(22deg) brightness(96%) contrast(90%);
+}
+
+@media (max-width: 768px) {
+  .popup-bird {
+    display: none;
+  }
+}
+.zoom-content .zoom-button {
+  background-color: #b6fff5;
+  color: #312e2a;
+}

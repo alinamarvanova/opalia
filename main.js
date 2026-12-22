@@ -568,79 +568,80 @@ faqItems.forEach((item) => {
 ================================= */
 
 function fixRussianTypography() {
-  const prepositions = [
-    "во",
-    "в",
-    "ко",
-    "к",
-    "со",
-    "с",
-    "об",
-    "о",
-    "от",
-    "до",
-    "из",
-    "за",
-    "на",
-    "по",
-    "под",
-    "над",
-    "при",
-    "у",
-    "без",
-    "для",
-    "над",
-    "перед",
-    "через",
-    "между",
-    "около",
-    "после",
-    "про",
-    "при",
-    "ради",
-    "среди",
-  ];
+  const words =
+    /(?<![\p{L}\p{N}-])(в|во|к|ко|с|со|у|о|об|обо|от|до|из|за|на|по|под|над|при|без|для|про|через|между|около|после|перед|ради|среди|и|а|но|или|либо|да|не|ни|бы|б|же|ж|ли)[ \t\r\n]+(?=[«„“(\p{L}\p{N}])/giu;
 
-  const regex = new RegExp(
-    `(^|\\s)(${prepositions.join("|")})\\s+(?=[а-яёa-z0-9])`,
-    "giu",
-  );
-
-  const walker = document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_TEXT,
-    {
-      acceptNode(node) {
-        const parent = node.parentElement;
-
-        if (!parent) return NodeFilter.FILTER_REJECT;
-
-        if (
-          parent.closest("script, style, textarea, input, code, pre, noscript")
-        ) {
-          return NodeFilter.FILTER_REJECT;
-        }
-
-        return NodeFilter.FILTER_ACCEPT;
-      },
-    },
-  );
-
-  const nodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 
   let node;
 
   while ((node = walker.nextNode())) {
-    nodes.push(node);
-  }
+    if (
+      node.parentElement?.closest(
+        "script, style, textarea, input, code, pre, noscript, svg, [contenteditable]",
+      )
+    )
+      continue;
 
-  nodes.forEach((textNode) => {
-    textNode.nodeValue = textNode.nodeValue.replace(regex, "$1$2\u00A0");
+    const text = node.nodeValue.replace(words, "$1\u00A0");
+
+    if (text !== node.nodeValue) {
+      node.nodeValue = text;
+    }
+  }
+}
+
+function initTypography() {
+  fixRussianTypography();
+
+  const observer = new MutationObserver(() => {
+    fixRussianTypography();
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true,
   });
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", fixRussianTypography);
+  document.addEventListener("DOMContentLoaded", initTypography);
 } else {
-  fixRussianTypography();
+  initTypography();
 }
+
+const opaliaPopup = document.getElementById("opalia-popup");
+
+document
+  .querySelectorAll(".cta, .zoom-button, .gallery-button")
+  .forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      if (!opaliaPopup.open) {
+        opaliaPopup.showModal();
+        document.body.classList.add("popup-locked");
+      }
+    });
+  });
+
+opaliaPopup.addEventListener("click", (event) => {
+  if (event.target !== opaliaPopup) return;
+
+  const rect = opaliaPopup.getBoundingClientRect();
+
+  const outside =
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom;
+
+  if (outside) {
+    opaliaPopup.close();
+  }
+});
+
+opaliaPopup.addEventListener("close", () => {
+  document.body.classList.remove("popup-locked");
+});
