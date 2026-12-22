@@ -358,7 +358,20 @@ if (processSection && processRoute && processPath) {
 
     processSteps.forEach((step, index) => {
       const target = stepPositions[index];
+      const point = processPath.getPointAtLength(pathLength * target);
 
+      const matrix = processPath.getScreenCTM();
+
+      if (matrix) {
+        const screenPoint = new DOMPoint(point.x, point.y).matrixTransform(
+          matrix,
+        );
+
+        const routeRect = processRoute.getBoundingClientRect();
+
+        step.style.left = `${screenPoint.x - routeRect.left}px`;
+        step.style.top = `${screenPoint.y - routeRect.top}px`;
+      }
       const visible = drawProgress >= target - 0.035;
 
       step.classList.toggle("visible", visible);
