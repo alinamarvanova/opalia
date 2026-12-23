@@ -5,6 +5,7 @@
 const roomSection = document.querySelector(".room-scroll");
 const lightImage = document.querySelector(".light-image");
 const heroContent = document.querySelector(".hero-content");
+const scrollHint = document.querySelector(".scroll-hint");
 
 let roomTicking = false;
 
@@ -15,6 +16,12 @@ function updateRoom() {
   const smooth = progress * progress * (3 - 2 * progress);
 
   lightImage.style.opacity = smooth;
+
+  // Подсказка плавно исчезает за первые 100 px прокрутки.
+  if (scrollHint) {
+    const hintProgress = Math.max(0, Math.min(1, -rect.top / 100));
+    scrollHint.style.opacity = 0.65 * (1 - hintProgress);
+  }
 
   if (progress >= 0.75) {
     heroContent.classList.add("active");
@@ -372,6 +379,7 @@ if (processSection && processRoute && processPath) {
         step.style.left = `${screenPoint.x - routeRect.left}px`;
         step.style.top = `${screenPoint.y - routeRect.top}px`;
       }
+
       const visible = drawProgress >= target - 0.035;
 
       step.classList.toggle("visible", visible);
@@ -576,6 +584,7 @@ faqItems.forEach((item) => {
     }
   });
 });
+
 /* =================================
    RUSSIAN TYPOGRAPHY — NO DANGLING WORDS
 ================================= */
@@ -623,6 +632,10 @@ if (document.readyState === "loading") {
 } else {
   initTypography();
 }
+
+/* =================================
+   POPUP
+================================= */
 
 const opaliaPopup = document.getElementById("opalia-popup");
 

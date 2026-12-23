@@ -69,6 +69,58 @@ body.menu-locked {
 }
 
 /* =================================
+   FIRST SCREEN — SCROLL HINT
+================================= */
+
+.scroll-hint {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  opacity: 0.65;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scroll-hint-arrow {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 15px;
+  background: currentColor;
+}
+
+.scroll-hint-arrow::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* На коротких экранах подсказка остаётся в видимой области. */
+@media (max-height: 600px) {
+  .scroll-hint {
+    bottom: auto;
+    top: calc(100vh - 62px);
+    top: calc(100svh - 62px);
+  }
+}
+
+/* =================================
    HEADER
 ================================= */
 
